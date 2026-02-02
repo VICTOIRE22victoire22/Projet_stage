@@ -1,0 +1,11 @@
+<?php
+
+//Démarrer une cession PHP
+session_start();
+
+//Détruire la cession
+session_destroy();
+
+//Redirection vers la page de connexion
+header("Location: login.php?msg=1");
+exit();

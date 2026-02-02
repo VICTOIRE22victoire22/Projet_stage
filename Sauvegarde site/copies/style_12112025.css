@@ -1,0 +1,804 @@
+/* ============================================================================================= GLOBAL STYLES ====================================================================================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 1.875rem;    /* 30px */
+    background-color: #2b2f33;
+    padding-top: 2.1875rem;    /* 35px */
+}
+
+ul {
+    list-style: none;    /* Supprime les puces des listes */
+    padding-left: 0;
+    margin: 0;
+}
+
+
+/* ================================================================================================ NAVBAR =========================================================================================================== */
+
+nav {
+    background-color: #abafaf; 
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Fixer la navbar en haut de page ===== */
+.navbar.fixed-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;    /* S’assurer que la navbar reste au-dessus du contenu */
+    background-color: #abafaf;
+    box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.15);    /* 2px 5px */        /* Ombre légère */
+}
+
+
+/* ===== Menu déroulant principal ===== */
+.dropdownmenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;    /* Centrer les items horizontalement */
+    background-color: #abafaf;
+}
+
+.dropdownmenu > li {
+    position: relative;    /* Nécessaire pour positionner les sous-menus */
+}
+
+/* ===== Liens principaux du menu ===== */
+.dropdownmenu > li > a,
+.dropdownmenu > li > span {
+    display: block;
+    padding: 0.875rem 1.25rem;   /* 14px 20px */
+    color: #34495e;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s;    /* Effet au survol */
+}
+
+.dropdownmenu > li:hover > a,
+.dropdownmenu > li:hover > span {
+    background-color: #34495e;    /* Changement couleur fond au survol */
+    color: #e3ebeb;    /* Changement couleur texte */
+}
+
+/* ===== Sous-menus déroulants ===== */
+.dropdownmenu li ul {
+    display: none;    /* Cacher par défaut */
+    position: absolute;
+    top: 100%;    /* Position sous l'élément parent */
+    left: 0;
+    min-width: 12.5rem;   /* 200px */                          
+    background-color: #abafaf;
+    z-index: 2000;
+    border-radius: 0 0 0.25rem 0.25rem;   /* 4px 4px */   /* Coins arrondis bas */
+    box-shadow: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1);   /* 4px 6px */    /* Ombre légère */
+    padding: 0;                                      
+}
+
+.dropdownmenu li:hover ul {
+    display: block;    /* Afficher au survol */
+}
+
+.dropdownmenu li ul li {
+    width: 100%;
+}
+
+.dropdownmenu li ul li a {
+    display: block;
+    width: 100%;                       
+    padding: 0.75rem 1rem;   /* 12px 16px */
+    color: #2b2f33;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    box-sizing: border-box;                  
+}
+
+.dropdownmenu li ul li a:hover {
+    background-color: #3d566e;
+    color: #e3ebeb;
+}
+
+/* Lien de déconnexion (dernier item) */
+.dropdownmenu > li:last-child > a {
+    color: #85170b;
+    font-weight: bold;
+}
+
+.dropdownmenu > li:last-child > a:hover {
+    background-color: #85170b;
+    color: #e3ebeb;
+}
+
+
+/* ============================================================================================ PAGE ACCUEIL =======================================================================================================*/
+
+.accueil-container {
+    width: 98%;
+    margin: 0.75rem auto;   /* 12px */
+    padding: 1.25rem 1.25rem;  /* 20px */                            
+    background-color: #f5f6f8;
+    border-radius: 0.5rem;   /* 8px */
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.1);    /* 4px 12px */
+    color: #2b2f33;
+    text-align: center;
+    min-height: 795px;
+}
+
+.accueil-container p {
+    /* font-size: 1.1em;    équivaut à 1.1 × la taille de police du parent */
+    font-size: 1.3em;    /* Taille de la police à 1.3 fois la taille du texte parent */                                
+    line-height: 1.8;
+    margin-bottom: 2.6rem;    /* Ajoute un espace de 2.6rem sous l'élément */
+    margin-top: -0.2rem;     /* Décale légèrement l'élément vers le haut de 0.2rem */                                   
+}
+
+
+/* TITRE POUR LES PAGES INDEX */
+.title {
+  color: #000000;
+  font-size: 1.5rem;   /* 24px */
+  font-weight: bold;
+  align-items: center;
+  gap: 1.875rem;   /* 30px */
+}
+
+#main-title {
+    display: inline-block;
+    transition: transform 10s ease;
+    cursor: pointer;
+    color: #2b2f33;
+}
+
+/* rotation horizontale autour de l'axe Y */                                      
+#main-title:hover {
+    transform: rotateY(360deg);             
+}
+
+.icon {
+  margin-right: 0.625rem;   
+  vertical-align: middle;
+}                                                                                  
+
+/* BARRE DE RECHERCHE */
+
+.search-form {
+  display: flex;
+  align-items: center;  
+  justify-content: flex-start;
+  margin-bottom: 1rem;   /* 16px */
+  gap: 0.5rem;   /* 8px */ 
+}
+
+.search-form input[type="text"] {
+  height: 2.25rem;   /* 36px */
+  padding: 0.5rem 0.75rem;   /* 8px 12px */
+  font-size: 1rem;   /* 16px */
+  line-height: 1.25rem;   /* 20px */
+  box-sizing: border-box;
+  border: 0.0625rem solid #ccc;   /* 1px */
+  border-radius: 0.25rem;   /* 4px */
+  outline: none;
+  width: 15.625rem;   /* 250px */
+}
+
+.search-form input[type="text"]:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0.1875rem rgba(0, 123, 255, 0.4);   /* 3px */
+}
+
+.search-form button {
+  height: 2.25rem;   /* 36px */
+  padding: 0.5rem 1rem;   /* 8px 16px */
+  font-size: 1rem;    /* 16px */
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 0.25rem;    /* 4px */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-form button:hover {
+  background-color: #0056b3;
+}
+
+/* TABLEAU GENERAL POUR LES PAGES *_index.php */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.875rem;   /* 30px */
+    background-color: #f5f6f8;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);    /* 4px 12px */
+    border-radius: 0.375rem;   /* 6px */
+    overflow: hidden;
+    color: #2b2f33;
+}
+
+thead {
+    background-color: #2b2f33;
+}
+
+thead th {
+    color: #ffffff;
+    text-align: left;
+    padding: 0.625rem 0.625rem;   /* 10px 10px */
+}
+
+thead th:hover {                                            /* ODILE DEBUT*/
+  background-color: #34495e;
+  border: 1px solid black;
+  color: #ffffff;
+}                                                           /* ODILE FIN*/ 
+
+thead th.actions {
+    text-align: right;
+    padding-right: 3rem;
+}
+
+
+th, td {
+    padding: 0.0625rem 0.75rem;   /* 1px 12px */
+    text-align: left;
+    border-bottom: 0.0625rem solid #ddd;    /* 1px */
+    font-size: 0.95em;    /* légèrement plus petit que la taille de police parente (95%) */
+    line-height: 1.1;
+}
+
+th {
+    font-weight: bold;
+    color: #2b2f33;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #abafaf;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #f5f6f8;
+}
+
+/* Ajustement spécifique des colonnes : version équilibrée */
+td:nth-child(1) {
+    width: 12%;  /* Exemple : nom / identifiant court */
+    white-space: nowrap;
+}
+
+td:nth-child(2) {
+    width: 15%;  /* Exemple : date ou référence */
+    white-space: nowrap;
+}
+
+td:nth-child(3) {
+    width: 14%;  /* Exemple : modèle ou service */
+    white-space: nowrap;
+}
+
+td:nth-child(4) {
+    width: 14%;  /* Exemple : localisation ou code */
+    white-space: nowrap;
+}
+
+td:nth-child(5) {
+    width: 12%;  /* Exemple : statut ou type */
+    white-space: nowrap;
+}
+
+td:nth-child(6) {
+    width: 11%;  /* Exemple : prix */
+    white-space: nowrap;
+}
+
+td:nth-child(7) {
+    width: 8%;   /* Exemple : oui/non, checkbox, etc. */
+    white-space: nowrap;
+}
+
+td:nth-child(8) {
+    width: 7%;   /* Exemple : petite info, code court */
+    white-space: nowrap;
+}
+
+td:nth-child(9) {
+    width: 7%;   /* Exemple : icône, code, note */
+    white-space: nowrap;
+}
+
+/* Actions */
+td:last-child
+{
+    text-align: right;
+    width: 2.5rem;   /* 40px */
+}
+
+/* Ajoute ceci pour espacer les liens/bouton */
+td:last-child a,
+td:last-child form {
+    display: inline-block;
+    margin-left: 10px; /* espace entre chaque lien/bouton */
+}
+
+/* Optionnel : styliser le bouton supprimer */
+td:last-child .delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+td:last-child .delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* style pour toutes les pages sauf la page phone_index.php */
+.actions {
+    text-align: right;
+    vertical-align: middle; /* Aligner le contenu verticalement */
+}
+
+.action-icon {
+    display: inline-flex;           /* Affichage en ligne avec flexbox */
+    align-items: center;            /* Centrer verticalement les éléments */
+    justify-content: center;        /* Centrer horizontalement (optionnel) */
+    width: 32px;                    /* Largeur fixe pour espace homogène */
+    height: 32px;                   /* Hauteur fixe */
+    margin-left: 10px;              /* Espacement entre les icônes */
+    vertical-align: middle;         /* Assure l'alignement avec le texte environnant */
+}
+
+.action-icon svg {
+    display: block;                 /* Supprime l’espace blanc sous le SVG */
+    width: 24px;                   /* Largeur icône */
+    height: 24px;                  /* Hauteur icône */
+}
+
+a svg,
+button svg {
+    transition: transform 0.2s;
+}
+
+a:hover svg,
+button:hover svg {
+    transform: scale(1.1);
+}
+
+/* ==========================
+   TABLEAUX À 2 COLONNES
+   ========================== */
+.table-2cols {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.875rem;
+    background-color: #f5f6f8;
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.1);
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.table-2cols thead {
+    background-color: #2b2f33;
+}
+
+.table-2cols thead th {
+    color: #fff;
+    padding: 0.625rem;
+    text-align: left;
+}
+
+.table-2cols thead th.actions {
+    text-align: center;
+    width: 80px;
+}
+
+.table-2cols td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.table-2cols td.actions {
+    text-align: center;
+    width: 80px;
+}
+
+.table-2cols td.actions a,
+.table-2cols td.actions button {
+    margin: 0 0.15rem;
+    display: inline-block;
+}
+
+.div_actions {
+    display: inline-block;
+    max-width: 24px;
+    max-height: 24px;
+    /* border: 3px solid pink */
+    
+}
+
+/* Bouton + */
+.btn-plus {
+    display: inline-block;
+    margin: 0.625rem 0;   /* 10px */
+    padding: 0.5rem 1rem;   /* 8px 16px */
+    font-size: 1.2em;   /* 20% plus grand que la taille de police parente */
+    color: white;
+    background-color: #2b2f33;
+    border-radius: 0.25rem;    /* 4px */
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-plus:hover {
+    background-color: #34495e;
+}
+
+/* Bouton supprimer (icône) */
+.btn-delete svg path {
+    fill: #e74c3c; 
+}
+
+.btn-delete {
+    border:none; 
+    background:none; 
+    cursor:pointer; 
+    vertical-align: middle; 
+    position: relative; 
+    top: 7px;
+}
+
+.btn-delete:hover svg path {
+    fill: #c0392b;
+}
+
+/*PAGES DE DETAILS D'UN ELEMENT*/
+
+h2 {
+    color: #f5f6f8;
+    margin-top: 1.25rem;   /* 20px */
+    margin-bottom: 0.9375rem;   /* 15px */
+    text-align: center;
+}
+
+.title_building {
+    color: black;
+    text-align: center;
+    font-weight: normal;
+    padding-top: 20px;
+}
+
+section {
+    margin-top: 1.875rem;   /* 30px */
+    padding: 1.25rem;   /* 20px */
+    background-color: #f5f6f8;
+    border-radius: 0.375rem;   /* 6px */
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);    /* 4px 12px */
+    color: #2b2f33;
+}
+
+/* Tableau de détails */
+table th.label {
+    background-color: #2b2f33;
+    color: #f5f6f8;
+    font-weight: bold;
+    text-align: center;
+}
+
+table td.value {
+    background-color: #ffffff;
+    color: #2b2f33;
+    font-size: 0.95em;    /* 95% de la taille de police parente */
+}
+
+/* NUMEROS SDA */
+.sda-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0;   /* 20px */
+}
+
+.sda-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 0.75rem 1rem;   /* 12px 16px */
+    border: 0.0625rem solid #ddd;    /* 1px */
+    border-radius: 0.25rem;   /* 4px */
+    margin-bottom: 0.625rem;   /* 10px */
+}
+
+.sda-list li span {
+    font-weight: bold;
+    color: #2b2f33;
+}
+
+.sda-actions {
+    display: flex;
+    gap: 0.625rem;   /* 10px */
+}
+
+.sda-actions a svg path,
+.sda-actions button svg path {
+    fill: #2b2f33;
+}
+
+.sda-actions a:hover svg path,
+.sda-actions button:hover svg path {
+    fill: #34495e;
+}
+
+/* Formulaire suppression SDA */
+.sda-actions form {
+    display: inline;
+}
+
+/* Lien ajout SDA */
+.add-sda {
+    margin-top: 1.25rem;   /* 20px */
+    text-align: left;
+}
+
+.add-sda a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.625rem 0.875rem;   /* 10px 14px */
+    background-color: #2b2f33;
+    color: #f5f6f8;
+    border-radius: 0.25rem;    /* 4px */
+    text-decoration: none;
+    font-weight: bold;
+    gap: 0.625rem;   /* 10px */
+    transition: background-color 0.3s;
+}
+
+.add-sda a:hover {
+    background-color: #34495e;
+}
+
+.add-sda svg path {
+    fill: #f5f6f8;
+}
+
+
+
+/* A voir pour insérer ce code dans le bon fichier css */
+************************************************************************
+
+.test {
+    background-color: #2b2f33;
+    color: #f5f6f8;
+    padding: 0.625rem 0.625rem;    /* 10px 10px */
+    margin-right: 0.625rem;   /* 10px */
+    border-radius: 0.3125rem;   /* 5px */
+    width: 4%;
+    display: inline-block;
+}
+
+#agent_firstname {
+    padding: 0.625rem 0.625rem;    /* 10px 10px */
+    border-radius: 0.3125rem;   /* 5px */
+
+}
+
+
+*************************************************************************
+
+
+
+/* Hover sur colonne 1 ("Nom du site") */
+tbody tr:hover td:nth-child(1) {
+    background-color: #007BFF; /* bleu vif */
+    color: white;
+    cursor: pointer;
+}
+
+/* Hover sur les colonnes "Actions" (généralement les 3 dernières) */
+tbody tr:hover td:last-child,
+tbody tr:hover td:nth-last-child(2),
+tbody tr:hover td:nth-last-child(3),
+tbody tr:hover td:nth-last-child(4),
+tbody tr:hover td:nth-last-child(5),
+tbody tr:hover td:nth-last-child(6),
+tbody tr:hover td:nth-last-child(7),
+tbody tr:hover td:nth-last-child(8),
+tbody tr:hover td:nth-last-child(9),
+tbody tr:hover td:nth-last-child(10),
+tbody tr:hover td:nth-last-child(11) {
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+}
+
+.arrow-white {
+    color: #ffffff; /* couleur visible sur fond sombre */
+    font-size: 1rem;   /* 16px */
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 0.375rem;   /* 6px */
+}
+
+.arrow-grey {
+    color: #abafaf;
+    margin-left: 0.375rem;  /* 6px */
+}
+
+
+.sortable-header {
+    display: inline-flex;
+    align-items: center;
+    gap:  0.375rem;   /* 6px */
+    text-decoration: none;
+    color: inherit;
+}                                                                 
+
+/* Pagination */
+
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.25rem;  /* 20px */
+    margin-bottom: 0;
+}
+
+.pagination-links a {
+    padding: 0.3125rem 0.5rem;    /* 5px 8px  */
+    margin: 0 0.125rem;    /* 2px */
+    border: 0.0625rem solid #ccc;    /* 1px */
+    text-decoration: none;
+    color: #333;
+}
+
+.pagination-links a.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.pagination-form label {
+    margin-right: 0.3125rem;    /* 5px */
+}
+
+#limit {
+  padding: 0.4rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333;
+}
+
+/* Met en bleu l’option sélectionnée */
+#limit option:checked {
+  background-color: #007bff;
+  color: #ffffff;
+}
+
+/* === STYLE GÉNÉRAL === */
+
+.form-title {
+    display: flex;
+    align-items: center ;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 5rem;    /* 80px */
+}
+
+.animated-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: -6px;
+  margin-left: 0.5rem;
+}
+
+.form-container {
+    width: 40%;
+    margin: 7rem auto 7.5rem auto;    /* 112px 120px */
+    background-color: #2b2f33;
+    padding-top: 2rem;    /* 32px */
+    padding-bottom: 2.6rem;    /* 41.6 px */
+    padding-left: 2rem;    /* 32px */
+    padding-right: 2rem;    /* 32px */
+    border-radius: 0.5rem;    /* 8px */
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.3);    /* 4px 12px */
+    color: white;
+}
+
+/* === GROUPE LABEL + INPUT SUR LA MÊME LIGNE === */
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 2rem;    /* 32px */
+    justify-content: flex-start;
+    margin-bottom: 1.6rem;    /* 25.6px */
+}
+
+/* === LABEL À GAUCHE === */
+.form-label {
+    width: 50%;
+    font-weight: bold;
+    background-color: #ccc;
+    color: black;
+    padding: 0.5rem 0.75rem;    /* 8px 12px */
+    border-radius: 0.25rem;    /* 4px */
+    text-align: left;
+}
+
+/* === Groupe des boutons radio === */
+.form-radio-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* espace entre Oui / Non */
+    width: 54%; /* identique à .form-input */
+}
+
+.form-radio-group label {
+    font-weight: normal;
+    color: white;
+}
+
+.form-radio-group input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+/* === CHAMPS À DROITE === */
+.form-input {
+    width: 54%;
+    padding: 0.5rem 0.75rem;    /* 8px 12px */
+    border: 1px solid #ccc;    /* 1px */
+    border-radius: 0.25rem;     /* 4px */
+    font-size: 1rem;    /* 16px */
+}
+
+.form-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.4);
+    outline: none;
+}
+
+/* === BOUTON === */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;    /* 48px */
+}
+
+.form-actions input {
+    margin-bottom: 0.5rem;
+}
+
+.form-submit-btn {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.625rem 1.25rem;    /* 10px 20px */
+    margin-top: -1rem;    /* -16px */
+    margin-bottom: 2rem;    /* 32px */
+    margin-left: 0 auto;
+    border-radius: 0.25rem;    /* 4px */
+    font-size: 1rem;    /* 16px */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: -1.5rem;    /* -24px */
+}
+
+.form-submit-btn:hover {
+    background-color: #0056b3;
+}
+
+/* === LIEN DE RETOUR A LA LISTE === */
+.return_link-form {
+    color:#ccc;
+    text-decoration: none;
+}
+
+.return_link-detail {
+    color: #2b2f33;
+    text-decoration: none;
+}

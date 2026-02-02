@@ -1,0 +1,213 @@
+/*PAGES DE DETAILS D'UN ELEMENT*/
+
+h2 {
+    color: #f5f6f8;         /* 20px */
+    margin-top: 1.25rem;      /* 20px */
+    margin-bottom: 0.9375rem; /* 15px */
+    text-align: center;       
+}
+
+.title_building {
+    color: black;          
+    text-align: center;       
+    font-weight: normal;      
+    padding-top: 1.25rem;     /* 20px */
+    margin-bottom: 3rem;      /* 48px */
+}
+
+/* Conteneur principal */
+section {
+    margin: 1.875rem auto;    /* 30px haut/bas + centrage horizontal */
+    margin-bottom: -1rem;     /* -16px */
+    padding: 1.25rem;         /* 20px */
+    background-color: #abafaf;
+    border-radius: 0.375rem;  /* 6px */
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1); /* ombre */
+    color: #2b2f33;        
+    display: inline-block;     /* ajuste la taille au contenu */
+}
+
+/* Tableau de détails */
+section table {
+    border-collapse: collapse; /* supprime les doubles bordures */
+    width: auto;          
+    margin: 0 auto;            /* centré horizontalement */
+}
+
+table th.label {
+    background-color: #2b2f33; 
+    color: #f5f6f8;         
+    font-weight: bold;       
+    text-align: left;         
+}
+
+table td.value {
+    background-color: #ffffff; 
+    color: #2b2f33;         
+    font-size: 0.95em;          /* 95% de la police parente */
+}
+
+
+
+/* NUMEROS SDA */
+.sda-list {
+    list-style: none;            /* supprime puces */
+    padding: 0;                  /* supprime padding */
+    margin: 1.25rem 0;           /* 20px vertical */
+}
+
+.sda-list li {
+    display: flex;               /* flexbox */
+    justify-content: space-between; /* espace entre les éléments */
+    align-items: center;         /* alignement vertical */
+    background-color: #ffffff; 
+    padding: 0.75rem 1rem;       /* 12px 16px */
+    border: 0.0625rem solid #ddd;/* 1px bordure */
+    border-radius: 0.25rem;      /* 4px */
+    margin-bottom: 0.625rem;     /* 10px */
+}
+
+.sda-list li span {
+    font-weight: bold;       
+    color: #2b2f33;          
+}
+
+.sda-actions {
+    display: flex;               /* flexbox */
+    gap: 0.625rem;               /* 10px */
+}
+
+.sda-actions a svg path,
+.sda-actions button svg path {
+    fill: #2b2f33;              /* couleur icône */
+}
+
+.sda-actions a:hover svg path,
+.sda-actions button:hover svg path {
+    fill: #34495e;              /* couleur icône au hover */
+}
+
+.sda-actions form {
+    display: inline;           
+}
+
+.add-sda {
+    margin-top: 1.25rem;        /* 20px */
+    text-align: left;        
+}
+
+.add-sda a {
+    display: inline-flex;       /* flex pour icône + texte */
+    align-items: center;        /* centré verticalement */
+    padding: 0.625rem 0.875rem; /* 10px 14px */
+    background-color: #2b2f33;
+    color: #f5f6f8;           
+    border-radius: 0.25rem;     /* 4px */
+    text-decoration: none;      /* supprime soulignement */
+    font-weight: bold;          /* gras */
+    gap: 0.625rem;              /* 10px */
+    transition: background-color 0.3s;
+}
+
+.add-sda a:hover {
+    background-color: #34495e;
+}
+
+.add-sda svg path {
+    fill: #f5f6f8;             /* couleur icône */
+}
+
+.return_link-detail {
+    color: #f5f6f8;
+    text-decoration: none;
+    padding: 0.5rem 1rem;   /* 8px 16px */
+    background-color: #007bff;
+    border-radius: 0.25rem;    /* 4px */
+}
+
+/* STYLE CSS POUR LA PAGE DE DETAIL DE BUILDING */
+.card-container {
+    display: flex;               /* flexbox pour colonnes */
+    justify-content: center;     /* centré horizontalement */
+    gap: 10rem;                  /* 160px */
+    margin: 1rem auto;           /* 16px vertical + centré horizontal */
+    max-width: 75rem;            /* 1200px */
+    width: 95%;                  
+    align-items: flex-start;     /* alignement haut */
+}
+
+.left-column,
+.right-column {
+    display: flex;               /* flexbox */
+    flex-direction: column;      /* colonnes verticales */
+    gap: 1.5rem;                 /* 24px entre cards */
+    flex: 1;                     /* largeur égale */
+    min-width: 18.75rem;         /* 300px min */
+    margin-bottom: 2rem;         /* 32px */
+}
+
+.card {
+    background-color: #abafaf;   /* gris */
+    border-radius: 0.625rem;     /* 10px */
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25); /* 0 4px 12px */
+    padding: 3rem;               /* 48px */
+    padding-top: 0.2rem;         /* 3.2px */
+    padding-bottom: 2rem;        /* 32px */
+    width: 100%;                 
+    display: flex;               
+    flex-direction: column;      
+    align-items: center;        
+    gap: 1.5rem;                 /* 24px */
+}
+
+.card section {
+    width: 100%;
+    background-color: #f5f6f8;   
+    border-radius: 0.5rem;       /* 8px */
+    padding: 1rem;               /* 16px */
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.1); /* 0 2px 6px */
+    display: flex;               
+    justify-content: center;      
+    flex-direction: column;      
+    gap: 1rem;                   /* 16px */
+}
+
+.card section:last-child {
+    margin-bottom: 0;            /* pas de marge en bas */
+}
+
+.card table {
+    margin: 0 auto;              /* centré horizontalement */
+    border-collapse: collapse;   
+    width: 90%;                 
+    text-align: center;          
+}
+
+.card table th.label {
+    background-color: #2b2f33;   
+    color: #f5f6f8;              
+    font-weight: bold;            
+    padding: 0.5rem 0.8rem;      /* 8px 12.8px */
+}
+
+.card table td.value {
+    background-color: #ffffff;   
+    color: #2b2f33;              
+    padding: 0.5rem 0.8rem;      /* 8px 12.8px */
+    border-bottom: 0.0625rem solid #ddd; /* 1px */
+}
+
+/* Image dans les sections de type "photo" */
+.card table.photo img {
+    max-width: 100%;
+    height: auto;                /* conserve proportions */
+    display: block;              /* supprime espace blanc dessous */
+    margin: 0 auto;              /* centré horizontalement */
+    border-radius: 0.5rem;       /* 8px */
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.15); /* légère ombre */
+}
+
+.card table.photo td {
+    padding: 1rem;               /* 16px */
+    background-color: #ffffff; 
+}

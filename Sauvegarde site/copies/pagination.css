@@ -1,0 +1,41 @@
+/* Pagination */
+
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.25rem;  /* 20px */
+    margin-bottom: 0;
+}
+
+.pagination-links a {
+    padding: 0.3125rem 0.5rem;    /* 5px 8px  */
+    margin: 0 0.125rem;    /* 2px */
+    border: 0.0625rem solid #ccc;    /* 1px */
+    text-decoration: none;
+    color: #333;
+}
+
+.pagination-links a.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.pagination-form label {
+    margin-right: 0.3125rem;    /* 5px */
+}
+
+#limit {
+  padding: 0.4rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333;
+}
+
+/* Met en bleu l’option sélectionnée */
+#limit option:checked {
+  background-color: #007bff;
+  color: #ffffff;
+}

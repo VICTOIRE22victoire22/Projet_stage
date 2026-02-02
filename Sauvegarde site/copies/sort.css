@@ -1,0 +1,21 @@
+.arrow-white {
+    color: #ffffff; /* couleur visible sur fond sombre */
+    font-size: 1rem;   /* 16px */
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 0.375rem;   /* 6px */
+}
+
+.arrow-grey {
+    color: #abafaf;
+    margin-left: 0.375rem;  /* 6px */
+}
+
+
+.sortable-header {
+    display: inline-flex;
+    align-items: center;
+    gap:  0.375rem;   /* 6px */
+    text-decoration: none;
+    color: inherit;
+}                     
